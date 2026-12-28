@@ -228,7 +228,8 @@
       "<h3>" + title + "</h3>" +
       '<p class="short">' + short + "</p>" +
       '<p class="detail">' + detail + "</p>" +
-      "<blockquote>&ldquo;" + c.q + "&rdquo;<span class=\"src\">" + src.org + " &middot; " + src.title +
+      "<blockquote>" + (c.v === "not-supported" ? '<span class="qnote">' + (lang === "hi" ? "Yeh source ki line hai. Isme is dawa ka zikr nahi hai." : "This is the source line. It does not mention this remedy.") + "</span>" : "") +
+      "&ldquo;" + c.q + "&rdquo;<span class=\"src\">" + src.org + " &middot; " + src.title +
       " &middot; <a href=\"" + src.url + "\" target=\"_blank\" rel=\"noopener\">" + t("quoteFrom") + "</a>" +
       " &middot; " + t("srcRead") + " " + src.read + "</span></blockquote>" +
       (c.q2 ? "<blockquote>&ldquo;" + c.q2 + "&rdquo;<span class=\"src\">" + (src2 || src).org + " &middot; <a href=\"" + (src2 || src).url + "\" target=\"_blank\" rel=\"noopener\">" + t("quoteFrom") + "</a></span></blockquote>" : "") +

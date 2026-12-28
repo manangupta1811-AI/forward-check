@@ -63,6 +63,7 @@ textarea{width:100%;min-height:92px;margin-top:14px;background:#0d1526;color:var
 .card .short{font-weight:700;margin:0 0 8px;font-size:16px}
 .card .detail{margin:0 0 14px;color:#c9d4e6}
 blockquote{margin:0 0 14px;padding:13px 15px;background:#0e1728;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;font-size:14.5px;color:#d7e2f3}
+blockquote .qnote{display:block;font-size:12px;color:var(--amber);text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin-bottom:7px}
 blockquote .src{display:block;margin-top:9px;font-size:12.5px;color:var(--muted)}
 blockquote .src a{color:var(--accent)}
 .action{margin:0 0 14px;font-size:14.5px;background:rgba(55,214,122,.07);border:1px solid #1c5238;border-radius:10px;padding:11px 13px}

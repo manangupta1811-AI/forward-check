@@ -21,7 +21,7 @@ const SOURCES = {
   },
   icmrDengue: {
     org: "ICMR",
-    title: "Standard Treatment Workflow (STW) for the Management of Dengue Fever, October 2019",
+    title: "Standard Treatment Workflow (STW) for the Management of Dengue Fever, October 2019 (paediatric)",
     url: "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952338_paediatrics_dengue_fever.pdf",
     published: "October 2019",
     read: "28 December 2026"
@@ -37,21 +37,21 @@ const SOURCES = {
     org: "WHO",
     title: "Diabetes (fact sheet)",
     url: "https://www.who.int/news-room/fact-sheets/detail/diabetes",
-    published: "2025",
+    published: "11 November 2026",
     read: "28 December 2026"
   },
   whoCancer: {
     org: "WHO",
     title: "Cancer (fact sheet)",
     url: "https://www.who.int/news-room/fact-sheets/detail/cancer",
-    published: "2025",
+    published: "3 July 2026",
     read: "28 December 2026"
   },
   whoDiarrhoea: {
     org: "WHO",
     title: "Diarrhoeal disease (fact sheet)",
     url: "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease",
-    published: "2025",
+    published: "7 March 2024",
     read: "28 December 2026"
   }
 };
@@ -77,8 +77,8 @@ const CLAIMS = [
   {
     id: "covid-cold-weather",
     t: "COVID-19", v: "contradicted", src: "whoCovid",
-    h: "Thandi hawa, baraf ya AC corona ko maar deti hai",
-    e: "Cold weather, snow or air conditioning kills the coronavirus",
+    h: "Thandi hawa ya baraf corona ko maar deti hai",
+    e: "Cold weather or snow kills the coronavirus",
     s: "Nahi. Thandi se virus nahi marta.",
     se: "No. Cold does not kill the virus.",
     d: "Baraf ya thandi hawa se corona nahi marta. Insaan ke shareer ka temperature 36.5 se 37 degree rehta hai, bahar ka mausam kuch bhi ho.",
@@ -119,7 +119,7 @@ CLAIMS.push(
     se: "No. These supplements do not cure COVID-19.",
     d: "Vitamin D, C aur zinc body ke liye zaroori hain, par WHO kehta hai in se corona theek nahi hota. Inhe corona ke ilaaj ke roop me lene ki koi salah nahi hai.",
     de: "Vitamins D and C and zinc matter for a healthy immune system, but WHO states they cannot cure COVID-19 and gives no guidance to use them as a treatment.",
-    q: "Vitamin and mineral supplements cannot cure COVID-19. There is currently no guidance on the use of micronutrient supplements as a treatment of COVID-19.",
+    q: "Vitamin and mineral supplements cannot cure COVID-19. ... There is currently no guidance on the use of micronutrient supplements as a treatment of COVID-19.",
     a: "Supplement ko dawa ki tarah mat lo. Corona ho to doctor se poocho.",
     ae: "Do not treat supplements as medicine. If someone is ill, ask a doctor.",
     sig: [["vitamin d", "vitamin c", "zinc", "supplement", "multivitamin", "विटामिन", "जिंक"],
@@ -130,7 +130,7 @@ CLAIMS.push(
   {
     id: "covid-mask-co2",
     t: "COVID-19", v: "contradicted", src: "whoCovid",
-    h: "Mask pehenne se CO2 poisoning ya oxygen ki kami ho jati hai",
+    h: "Medical mask pehenne se CO2 poisoning ya oxygen ki kami ho jati hai",
     e: "Wearing a mask causes CO2 poisoning or low oxygen",
     s: "Nahi. Mask se oxygen kam nahi hota.",
     se: "No. A mask does not lower your oxygen.",
@@ -154,6 +154,7 @@ CLAIMS.push(
     d: "Alcohol peene se corona se bachav nahi hota. Zyada alcohol peene se health ko nuksan hota hai. Haath saaf karne wala sanitizer alag cheez hai, wo peena nahi hai.",
     de: "Drinking alcohol does not protect against COVID-19 and harmful drinking increases health risks. Hand sanitizer is for hands, never to be drunk.",
     q: "Drinking alcohol does not protect you against COVID-19 and can be dangerous. The harmful use of alcohol increases your risk of health problems.",
+    unless: ["sanitizer", "sanitiser", "hand rub", "haath", "hands", "सैनिटाइजर", "हाथ"],
     a: "Alcohol ko bachav ka tareeka mat samjho.",
     ae: "Do not treat alcohol as protection.",
     sig: [["alcohol", "sharab", "daroo", "daaru", "wine", "beer", "शराब", "दारू"],
@@ -172,7 +173,8 @@ CLAIMS.push(
     se: "No, and this is dangerous. These are poisons.",
     d: "Bleach, chlorine aur disinfectant zeher hain. Inhe peena ya body par daalna jaan le sakta hai. Ye sirf farsh aur surface saaf karne ke liye hain.",
     de: "Bleach, chlorine and disinfectants are poisons. Drinking them or putting them on your body can cause disability and death. They are only for surfaces.",
-    q: "Spraying and introducing bleach or another disinfectant into your body WILL NOT protect you against COVID-19 and can be dangerous. Methanol, ethanol, and bleach are poisons. Drinking them can lead to disability and death.",
+    q: "Spraying and introducing bleach or another disinfectant into your body WILL NOT protect you against COVID-19 and can be dangerous. ... Methanol, ethanol, and bleach are poisons. Drinking them can lead to disability and death.",
+    unless: ["farsh", "farash", "surface", "surfaces", "floor", "फर्श", "सतह", "kapde", "toilet", "bathroom"],
     a: "Agar kisi ne galti se pi liya hai to turant 108 par call karo ya nazdeeki hospital jao.",
     ae: "If someone has swallowed any of this, call 108 or go to the nearest hospital immediately.",
     sig: [["bleach", "chlorine", "disinfectant", "phenyl", "phenol", "ब्लीच", "क्लोरीन"],
@@ -245,13 +247,13 @@ CLAIMS.push(
     a: "Dengue me aspirin, Disprin, Brufen, Combiflam mat do. Doctor se poocho.",
     ae: "Do not give aspirin, ibuprofen or combination painkillers in dengue. Ask a doctor.",
     sig: [["dengue", "डेंगू"],
-          ["aspirin", "disprin", "ibuprofen", "brufen", "combiflam", "crocin", "painkiller", "एस्पिरिन", "दर्द की दवा"],
-          ["lo", "lelo", "lena", "khila", "do", "de", "chahiye", "लो", "देना"]],
+          ["aspirin", "disprin", "dispirin", "ibuprofen", "brufen", "combiflam", "painkiller", "एस्पिरिन", "डिस्प्रिन", "ब्रूफेन", "दर्द की दवा"],
+          ["lo", "lelo", "lena", "khila", "do", "de", "dena", "chahiye", "लो", "देना", "दे", "दो", "खिला"]],
     need: 3
   },
   {
     id: "dengue-paracetamol",
-    t: "Dengue", v: "supported", src: "whoDengue",
+    t: "Dengue", v: "supported", src: "whoDengue", supersedes: ["dengue-painkillers"],
     h: "Dengue me dard aur bukhar ke liye paracetamol theek hai, aspirin aur ibuprofen nahi",
     e: "For dengue, paracetamol is the pain and fever medicine; avoid aspirin and ibuprofen",
     s: "Haan, ye sahi hai.",
@@ -262,9 +264,9 @@ CLAIMS.push(
     a: "Paracetamol theek hai, par dengue me doctor ko zaroor dikhao.",
     ae: "Paracetamol is fine, but anyone with dengue should still be seen by a doctor.",
     sig: [["dengue", "डेंगू"],
-          ["paracetamol", "पैरासिटामोल"],
-          ["aspirin", "ibuprofen", "brufen", "एस्पिरिन"]],
-    need: 3
+          ["paracetamol", "crocin", "calpol", "dolo", "पैरासिटामोल", "क्रोसिन", "डोलो", "कैलपोल"],
+          ["aspirin", "ibuprofen", "brufen", "disprin", "एस्पिरिन", "डिस्प्रिन"]],
+    need: 2, must: [0, 1]
   }
 );
 CLAIMS.push(

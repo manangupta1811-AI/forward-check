@@ -65,27 +65,43 @@
   function detect(text) {
     var tokens = toks(text), hits = [], out = [];
     C.forEach(function (claim) {
+      /* context words that mean this is safe advice, not the dangerous claim:
+         "sanitizer lagao" is not "alcohol piyo", "farsh par bleach" is not
+         "bleach piyo" */
+      if (claim.unless && claim.unless.some(function (ph) { return findPhrase(tokens, ph); })) return;
       var matched = [], negated = 0;
       var lastGroup = claim.sig.length - 1;
+      var seen = {};
       claim.sig.forEach(function (group, gi) {
         for (var a = 0; a < group.length; a++) {
           var m = findPhrase(tokens, group[a]);
           if (m) {
             /* only the action group can be negated: "aspirin mat do" is the
                opposite claim, but "corona nahi tikta" is still the same claim */
-            var drop = (gi === lastGroup && m.negated);
-            if (!drop) matched.push(m.phrase);
+            /* a negated action kills the claim; for a "supported" claim any
+               negated signal kills it, because "ORS aur zinc mat do" is not the
+               correct advice, it is its opposite */
+            var drop = (gi === lastGroup && m.negated) || (claim.v === "supported" && m.negated);
+            if (!drop) { matched.push(m.phrase); seen[gi] = true; }
             else negated++;
             break;
           }
         }
       });
       var need = claim.need || claim.sig.length;
-      if (matched.length >= need) {
+      var missing = (claim.must || []).some(function (i) { return !seen[i]; });
+      if (!missing && matched.length >= need) {
         hits.push({ claim: claim, score: matched.length, matched: matched, negated: negated });
       }
     });
     hits.sort(function (a, b) { return b.score - a.score; });
+    /* a claim that says "this one is correct" also states what NOT to do, so it
+       replaces its contradicted twin instead of showing both */
+    var suppressed = {};
+    hits.forEach(function (h) {
+      (h.claim.supersedes || []).forEach(function (id) { suppressed[id] = true; });
+    });
+    hits = hits.filter(function (h) { return !suppressed[h.claim.id]; });
     return hits.slice(0, 4);
   }
 

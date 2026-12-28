@@ -50,12 +50,14 @@ The page also gives the scale of the problem, which is why these forwards matter
 ## 3. ICMR - Standard Treatment Workflow (STW) for the Management of Dengue Fever
 
 - URL: https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952338_paediatrics_dengue_fever.pdf
-- Published: October 2019 (Department of Health Research, Ministry of Health and Family Welfare)
+- Published: October 2019 (Department of Health Research, Ministry of Health and Family Welfare). This is the paediatric workflow; the app says so in the source title, because a platelet threshold for children is not automatically an adult threshold.
 - Read: 28 December 2026
 
 Used for the papaya leaf claim. Quoted line, from the platelet transfusion indications table:
 
 "Indication for platelet transfusion: prophylactic platelet transfusion (PLT <10.000/cumm)"
+
+This table is the only place in the document that talks about platelets, and it says nothing about papaya leaf juice. The card says that in plain words rather than presenting the table line as if it were about the juice.
 
 The workflow gives no role to papaya leaf juice, and neither does any other WHO or ICMR page we read. That is why the verdict on that claim is NOT SUPPORTED rather than FALSE: nothing contradicts the juice, but nothing supports the claim either. The guideline also states that it is advisory and individual management is decided by the treating physician.
 
@@ -76,7 +78,7 @@ Used for the antibiotic-for-a-cold claim. Quoted line, section 4.1.5.1 Viral URT
 ## 5. WHO - Diabetes (fact sheet)
 
 - URL: https://www.who.int/news-room/fact-sheets/detail/diabetes
-- Published: 2025
+- Published: 11 November 2026
 - Read: 28 December 2026
 
 Used for the "karela cures diabetes" claim. Quoted lines:
@@ -90,7 +92,7 @@ Used for the "karela cures diabetes" claim. Quoted lines:
 ## 6. WHO - Cancer (fact sheet)
 
 - URL: https://www.who.int/news-room/fact-sheets/detail/cancer
-- Published: 2025
+- Published: 3 July 2026
 - Read: 28 December 2026
 
 Used for the "lemon or turmeric cures cancer" claim. Quoted line:
@@ -102,7 +104,7 @@ Used for the "lemon or turmeric cures cancer" claim. Quoted line:
 ## 7. WHO - Diarrhoeal disease (fact sheet)
 
 - URL: https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease
-- Published: 2025
+- Published: 7 March 2024
 - Read: 28 December 2026
 
 Used for the ORS and zinc claim, the app's CORRECT example. Quoted line:

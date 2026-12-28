@@ -40,13 +40,16 @@ Anything outside the library gets an honest "not in the library" card with a lin
 - **Not a doctor.** No diagnosis, no treatment advice, no dosage. Every card ends in "see a doctor".
 - **OCR can misread.** Screenshots with stickers, heavy compression or mixed fonts can come out garbled. The app always shows the text it read, so the user can see what it actually worked on.
 - **Hindi OCR is weaker than English.** The Hindi language model here is the small "fast" one to keep the repo light.
-- **Only claims with a source behind them.** Where WHO and ICMR are silent, the verdict is NOT SUPPORTED and says so, rather than inventing a refutation.
+- **Only claims with a source behind them.** Where WHO and ICMR are silent, the verdict is NOT SUPPORTED and says so, rather than inventing a refutation. On those cards the quote is labelled as the source line, because the page does not mention the remedy at all.
+- **Brand names are the weak spot.** Crocin, Calpol and Dolo are paracetamol; Disprin and Brufen are not. The library maps the common Indian brands, and `test/claims.test.js` locks that mapping down, but an unfamiliar brand can still slip past the matcher.
 
 ## How the matching works
 
 `assets/app.js` normalises the text, then for each claim checks a set of signals. Each signal is a group of alternative phrases, in English, Hinglish and Devanagari; a signal counts once if any alternative is found. A claim needs a fixed number of signals (usually three: the subject, the claim, and the action) before it is reported. Word comparison tolerates one typo in longer words, which is what OCR produces.
 
 Negation is only applied to the action signal, so "aspirin **mat** do" is read as the opposite claim, while "corona nahi tikta" stays part of the original claim.
+
+`test/claims.test.js` holds 18 regression cases, including the dangerous ones (Crocin must never be flagged as a painkiller to avoid, "ORS mat do" must not read as correct advice, a negated correct statement must not become a false verdict). Run it with `node test/claims.test.js`; it needs nothing installed.
 
 The whole library is visible in the app's Library tab and in `data/claims.js`. Every claim carries the quote it will show, so the evidence can be audited without running anything.
 
@@ -92,4 +95,6 @@ MIT, see [LICENSE](LICENSE). The bundled OCR engine and language data are Apache
 
 ## Built with
 
-Built solo for HackTheCure 2026, Health Education and Misinformation track. AI tools were used for drafting and for the code, and every medical statement in the app is a direct quote from a WHO or ICMR page listed above, read by hand. No claim in the library comes from a model's memory.
+Built solo for HackTheCure 2026, Health Education and Misinformation track. AI tools were used for drafting and for the code.
+
+Provenance, stated precisely: every **verdict** is anchored to a direct quote from a WHO or ICMR page listed above, read by hand, and the quote is stored next to the claim. The plain-language explanations and the "what to do" lines are written summaries for this app, not quotes, and they add nothing that the cited page does not say. No claim in the library comes from a model's memory.
