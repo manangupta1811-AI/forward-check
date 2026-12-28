@@ -1,0 +1,15 @@
+const puppeteer=require('puppeteer-core');const wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--disable-dev-shm-usage']});
+const p=await b.newPage();await p.setViewport({width:1180,height:900});
+const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://127.0.0.1:8123/index.html',{waitUntil:'networkidle0'});await wait(300);
+await p.evaluate(()=>document.querySelector('nav.tabs button[data-view="library"]').click());await wait(300);
+await p.screenshot({path:'shots/10-library.png'});
+await p.evaluate(()=>document.querySelector('nav.tabs button[data-view="about"]').click());await wait(250);
+await p.screenshot({path:'shots/11-about.png',fullPage:true});
+await p.evaluate(()=>{document.querySelector('nav.tabs button[data-view="check"]').click();document.getElementById('lang-en').click();});
+await wait(300);await p.click('#sample');await wait(400);
+await p.screenshot({path:'shots/12-english.png'});
+await p.evaluate(()=>window.scrollTo(0,600));await wait(250);
+await p.screenshot({path:'shots/13-english-scroll.png'});
+console.log('ERR',JSON.stringify(errs));await b.close();})();

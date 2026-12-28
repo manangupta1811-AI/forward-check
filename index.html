@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FORWARD CHECK - kya yeh WhatsApp health forward sach hai?</title>
+<meta name="description" content="Paste or screenshot a health forward and see what WHO and ICMR actually say, with the exact quote, the source link and the date it was read.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%237c5cff'/><text y='72' x='50' text-anchor='middle' font-size='58' font-family='Arial' font-weight='bold' fill='%230b1220'>&#10003;</text></svg>">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><span class="mark">&#10003;</span><span>FORWARD CHECK<small data-i18n="tagline">WHO aur ICMR se seedha jawab</small></span></div>
+      <div class="spacer"></div>
+      <div class="lang" role="group" aria-label="Language">
+        <button id="lang-hi" class="on">Hinglish</button>
+        <button id="lang-en">English</button>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button data-view="check" class="on" data-i18n="tabCheck">Check karo</button>
+      <button data-view="library" data-i18n="tabLibrary">Library</button>
+      <button data-view="about" data-i18n="tabAbout">Kaise kaam karta hai</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="view-check">
+    <h1 data-i18n="h1">WhatsApp pe aaya health forward <em>sach hai ya nahi?</em></h1>
+    <p class="lede" data-i18n="lede">Screenshot daalo ya text paste karo. Har verdict ke saath WHO ya ICMR ka asli quote, source ka link aur padhne ki date milegi.</p>
+
+    <div class="panel">
+      <div class="drop" id="drop">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#5ad1ff" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M9.5 5.5h5"/><path d="M10.5 18.5h3"/></svg>
+        <div class="big" data-i18n="dropBig">Screenshot yahan chhodo, ya tap karke chuno</div>
+        <div class="sm" data-i18n="dropSm">Phone ka screenshot bhi chalega. Text paste karna zyada tez hai.</div>
+        <div class="row">
+          <button class="btn" id="pick" data-i18n="pick">Screenshot chuno</button>
+          <button class="btn ghost" id="sample" data-i18n="sample">Sample forward dekho</button>
+        </div>
+        <input type="file" id="file" accept="image/*" hidden>
+      </div>
+      <textarea id="text" data-i18n-ph="textPh" placeholder="Ya forward ka text yahan paste karo..."></textarea>
+      <div class="row" style="justify-content:flex-start">
+        <button class="btn" id="check" data-i18n="checkBtn">Check karo</button>
+        <button class="btn ghost" id="clear" data-i18n="clearBtn">Saaf karo</button>
+      </div>
+      <div class="progress" id="prog"><i></i></div>
+      <div class="status" id="status"></div>
+    </div>
+
+    <div id="results"></div>
+  </section>
+
+  <section id="view-library" hidden>
+    <h1 data-i18n="libH1">Poore 18 claims, aur har claim ka source</h1>
+    <p class="lede" data-i18n="libLede">Yeh wahi library hai jo app use karta hai. Har claim ke neeche WHO ya ICMR ka exact quote hai. Kuch bhi chhupa nahi hai.</p>
+    <div class="filters" id="filters"></div>
+    <div class="library" id="library"></div>
+  </section>
+
+  <section id="view-about" class="about" hidden>
+    <h1 data-i18n="aboutH1">Kaise kaam karta hai, aur kya nahi karta</h1>
+
+    <h2 data-i18n="howH2">Teen step</h2>
+    <ul>
+      <li data-i18n="how1">Aap screenshot dete ho. Text padhne wala engine (OCR) browser ke andar chalta hai, aapka photo kahin upload nahi hota.</li>
+      <li data-i18n="how2">App forward ke shabdon ko 18 verified claims se milata hai. Yeh rule-based matching hai, koi AI andaza nahi.</li>
+      <li data-i18n="how3">Har match ke saath WHO ya ICMR ka wahi line dikhti hai jo humne khud padhi, source ka link aur padhne ki date.</li>
+    </ul>
+
+    <h2 data-i18n="verdictsH2">Sirf teen verdict</h2>
+    <ul>
+      <li data-i18n="v1"><b>GALAT</b> - WHO ya ICMR ka page ulta kehta hai, aur hum wahi line quote karte hain.</li>
+      <li data-i18n="v2"><b>SOURCE NAHI MILA</b> - jo pages humne padhe, unme is dawa ka koi zikr nahi. Iska matlab yeh nahi ki cheez nuksan karti hai, matlab yeh hai ki dawa kisi source se nahi aati.</li>
+      <li data-i18n="v3"><b>SAHI HAI</b> - source isi baat ko kehta hai. App har forward ko galat nahi kehta.</li>
+    </ul>
+
+    <h2 data-i18n="limitsH2">Kya nahi karta (saaf saaf)</h2>
+    <ul>
+      <li data-i18n="l1">Yeh doctor nahi hai. Koi bimari ka ilaaj ya diagnosis nahi deta.</li>
+      <li data-i18n="l2">Sirf 18 claims cover karta hai. Library ke bahar ka claim app "nahi pata" bolta hai, andaza nahi lagata.</li>
+      <li data-i18n="l3">OCR screenshot ko galat padh sakta hai. Jo text padha gaya, wo app dikha deta hai taaki aap khud dekh sako.</li>
+      <li data-i18n="l4">Koi server nahi hai, koi account nahi, koi data bahar nahi jata. Sab kuch isi page par chalta hai.</li>
+    </ul>
+
+    <h2 data-i18n="srcsH2">Sources (sab padhe gaye, 28 December 2026)</h2>
+    <table class="srcs" id="srctable"></table>
+  </section>
+
+</main>
+
+<footer class="bot"><div class="wrap">
+  <div data-i18n="foot1">FORWARD CHECK - ek student project. Code MIT licence par hai.</div>
+  <div class="disclaim" data-i18n="foot2">Yeh medical salah nahi hai. Bimari ho to doctor se milo. India me emergency ke liye 108.</div>
+</div></footer>
+
+<script src="data/claims.js"></script>
+<script src="assets/app.js"></script>
+<script src="vendor/tesseract/tesseract.min.js"></script>
+<script src="assets/ui.js"></script>
+</body>
+</html>
