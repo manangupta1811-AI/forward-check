@@ -2,7 +2,7 @@
 
 **Paste or screenshot a health forward from WhatsApp. See whether it is true or false, and what WHO and ICMR actually say, with the exact quote, the source link and the date it was read.**
 
-Live app: **<!-- LIVE-LINK -->** (GitHub Pages, served straight from this repo, no backend)
+Live app: **https://manangupta1811-AI.github.io/forward-check/** (GitHub Pages, served straight from this repo, no backend)
 
 ![FORWARD CHECK demo](demo/forward-check.gif)
 
